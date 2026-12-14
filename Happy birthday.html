@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday, Baby 💌</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #5c3040;
+  background: radial-gradient(circle at 50% 35%, #fff1f5, #f8dce6 45%, #e7b9ca);
+  overflow-x: hidden;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  transition: opacity 1.8s ease;
+}
+
+#birthdayScreen { z-index: 2; }
+
+#messageScreen {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  background: #08070b;
+  color: #f9e8ee;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 55px;
+  padding-bottom: 50px;
+}
+
+body.dim #birthdayScreen {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.dim #messageScreen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: clamp(2rem, 9vw, 4rem);
+  line-height: 1.05;
+  color: #873c59;
+  text-shadow: 0 2px 8px rgba(135,60,89,.16);
+}
+
+.subtitle {
+  margin: -15px 0 28px;
+  font-family: Arial, sans-serif;
+  font-size: .86rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .68;
+}
+
+.cake-wrap {
+  position: relative;
+  width: min(78vw,330px);
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cake {
+  position: relative;
+  width: 220px;
+  height: 115px;
+  background: linear-gradient(#f8cbd7,#e99eb7);
+  border-radius: 14px 14px 20px 20px;
+  box-shadow: 0 14px 25px rgba(102,37,62,.2);
+}
+
+.cake::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 28px;
+  background: #fff0f3;
+  border-radius: 14px 14px 10px 10px;
+}
+
+.cake::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 100%;
+  height: 10px;
+  background: repeating-linear-gradient(90deg,#d66f95 0 13px,#f3a9be 13px 26px);
+  opacity: .7;
+}
+
+.plate {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff5f7;
+  box-shadow: 0 7px 15px rgba(68,30,45,.2);
+}
+
+.drip {
+  position: absolute;
+  top: 20px;
+  width: 18px;
+  height: 30px;
+  background: #fff0f3;
+  border-radius: 0 0 12px 12px;
+}
+
+.drip.d1 { left: 30px; height: 36px; }
+.drip.d2 { left: 88px; height: 23px; }
+.drip.d3 { right: 37px; height: 34px; }
+
+.candle {
+  position: absolute;
+  z-index: 3;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 82px;
+  border-radius: 5px 5px 3px 3px;
+  background: repeating-linear-gradient(135deg,#fff 0 8px,#c97594 8px 15px);
+}
+
+.wick {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 14px;
+  background: #463139;
+  border-radius: 2px;
+}
+
+.flame {
+  position: absolute;
+  z-index: 4;
+  top: -49px;
+  left: 50%;
+  width: 25px;
+  height: 39px;
+  transform: translateX(-50%);
+  background: linear-gradient(160deg,#fff8b0 0 20%,#ffc247 45%,#f26b39 100%);
+  border-radius: 55% 45% 55% 45%;
+  box-shadow: 0 0 18px 7px rgba(255,166,55,.38);
+  animation: flicker .14s infinite alternate ease-in-out;
+}
+
+.flame::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  bottom: 4px;
+  width: 10px;
+  height: 20px;
+  background: #fffbd4;
+  border-radius: 50%;
+}
+
+.flame.out {
+  animation: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(.2);
+  transition: opacity .35s, transform .35s;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) rotate(-5deg) scale(.96); }
+  to { transform: translateX(-50%) rotate(6deg) scale(1.05); }
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 27px;
+  min-height: 52px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #873c59;
+  color: white;
+  box-shadow: 0 8px 18px rgba(100,37,60,.25);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active { transform: scale(.97); }
+
+#blowBtn { margin-top: 28px; }
+
+.hint {
+  margin-top: 12px;
+  font: 12px Arial, sans-serif;
+  opacity: .58;
+}
+
+#messageText {
+  width: 100%;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+#messageText h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem,7vw,2.4rem);
+  color: #f9d3e0;
+}
+
+#messageText p {
+  margin: 0 0 22px;
+  opacity: .72;
+  font: 14px Arial, sans-serif;
+}
+
+.envelope-stage {
+  position: relative;
+  width: min(88vw,350px);
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-shrink: 0;
+  overflow: visible;
+  transition: height .8s ease;
+}
+
+.envelope {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(78vw,310px);
+  height: 185px;
+  background: #f4c8d6;
+  border-radius: 8px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.45);
+  z-index: 4;
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #e9adc1;
+  clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  border-radius: 8px;
+}
+
+.flap {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 105px;
+  background: #f8d6e0;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: top center;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+  border-radius: 8px 8px 0 0;
+}
+
+.letter {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(67vw,260px);
+  height: 145px;
+  padding: 20px 18px;
+  background: #fffaf2;
+  color: #5c4b51;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  overflow: hidden;
+  opacity: 1;
+  transition: top 1.2s cubic-bezier(.2,.8,.2,1),
+              width .8s ease,
+              height 1s ease,
+              border-radius .7s ease,
+              box-shadow .7s ease;
+}
+
+.letter h2 {
+  margin: 0 0 15px;
+  font-size: 1.3rem;
+  color: #873c59;
+  text-align: center;
+}
+
+.letter p {
+  margin: 0;
+  font-size: .93rem;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.envelope-stage.closed .letter {
+  z-index: 2;
+  top: 18px;
+  width: min(67vw,260px);
+  height: 145px;
+}
+
+.envelope-stage.opening .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-stage.opening .letter {
+  z-index: 6;
+  top: 115px;
+  width: min(78vw,310px);
+}
+
+.envelope-stage.revealed {
+  height: auto;
+  min-height: 0;
+}
+
+.envelope-stage.revealed .envelope {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-25px) scale(.92);
+  pointer-events: none;
+}
+
+.envelope-stage.revealed .letter {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: min(88vw,350px);
+  height: auto;
+  min-height: 145px;
+  max-height: none;
+  overflow: visible;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  z-index: 10;
+  padding: 25px 21px;
+}
+
+#openBtn {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+#finishedBtn {
+  display: none;
+  margin-top: 22px;
+  flex-shrink: 0;
+  background: #5f5360;
+}
+
+#finishedBtn.show { display: block; }
+
+#finalScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  background: #08070b;
+  color: #f9e8ee;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+#finalScreen.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.final-content h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.8rem,8vw,2.6rem);
+}
+
+.final-content p {
+  font: 14px Arial, sans-serif;
+  opacity: .7;
+}
+
+@media (max-width: 360px) {
+  .letter { padding: 17px 15px; }
+  .letter h2 { font-size: 1.1rem; }
+  .letter p { font-size: .88rem; }
+}
+
+@media (max-height: 620px) {
+  h1 { margin-bottom: 12px; }
+  .subtitle { margin-bottom: 8px; }
+  .cake-wrap { transform: scale(.78); margin: -20px 0; }
+  #blowBtn { margin-top: 5px; }
+  #messageScreen { padding-top: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="screen" id="birthdayScreen">
+
+  <h1>Happy Birthday<br>to You! ♡</h1>
+
+  <div class="cake-wrap">
+    <div class="plate"></div>
+    <div class="cake">
+      <div class="drip d1"></div>
+      <div class="drip d2"></div>
+      <div class="drip d3"></div>
+    </div>
+
+    <div class="candle">
+      <div class="wick"></div>
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+  <button id="blowBtn">Blow the Candle</button>
+  <div class="hint">Make a wish, baby ♡</div>
+
+</section>
+
+<section class="screen" id="messageScreen">
+
+  <div id="messageText">
+    <h2>You received a message ♡</h2>
+    <p>Someone special wrote this for you.</p>
+  </div>
+
+  <div class="envelope-stage closed" id="envelopeStage">
+
+    <div class="letter" id="letter">
+
+      <h2>Happy Birthday, Baby! ♡</h2>
+
+      <p>
+Happy birthday to my beautiful baby in the whole world!
+
+First of all, thank you for coming into my life. Thank you for loving me, thank you for changing me, thank you for being there for me at all times, thank you for always being the source of my happiness, thank you for staying na kahit magulo na ang lahat, andito pa rin tayo sa isa't isa, and thank you for everything.
+
+<br><br>
+
+I hope you enjoy your special day and that it's filled with joy and blessed with love. I'll always be here for you, no matter what. Laging mong tatandaan na mahal na mahal kita lagi't lagi. And I wish for you na mas maging masaya ka, and mas maging healthy ikaw. At sana yung mga pangarap mo matupad mo at mas maging successful pa. I'm forever grateful to have someone like you.
+
+<br><br>
+
+Sana mas lalong alagaan mo pa sarili mo, baby, at huwag na huwag mong pababayaan. At sana huwag mo masyado i-pressure sarili mo, kasi simula noong may nararamdaman kang sakit, awang-awa ako sa'yo, baby. Ang kaya ko lang gawin noon ay ipagdasal ikaw. Sana ngayong 14 ka na, mas maging masaya ka, ha?
+
+<br><br>
+
+I'll stay with you forever, baby, at lagi kitang iintindihin. Andito ako palagi, kakampi mo. Sana alam mo na kahit anong away natin, hinding-hindi ako magsasawa sa'yo. Mas gugustuhin ko pa gumawa ng paraan para magkaayos tayo. Hwehe. Mahal na mahal kita, love. Sana alam mo 'yun. Sana kahit LDR lang tayo, hindi mo ako ipagpapalit sa mas malapit, ha? Hwehe.
+
+<br><br>
+
+I'm always proud of you, baby, kahit na sa mga lowest day mo, kahit na sa mga araw na down na down ka na sa sarili mo. Andito ako palagi. Proud na proud na makitang pinagpapatuloy mo pa rin kahit na gaano ka kapagod. I'm so proud of you kasi kahit papaano, ginagawa mo yung best mo, baby.
+
+<br><br>
+
+Mahal na mahal kita, baby, at mamahalin pa kita nang sobra, higit pa sa sobra. BWHSHAHAHA! Walang iwanan, baby, ha? Kahit na ilang misunderstanding tayo. I love you so much, baby.
+
+<br><br>
+
+Mahal na mahal kita lagi't lagi.
+      </p>
+
+    </div>
+
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+    </div>
+
+  </div>
+
+  <button id="openBtn">💌 Open Message</button>
+  <button id="finishedBtn">✓ Finished</button>
+
+</section>
+
+<div id="finalScreen">
+  <div class="final-content">
+    <h2>Thank you for reading. ♡</h2>
+    <p>mahal na mahal kita lagi't lagi.</p>
+  </div>
+</div>
+
+<script>
+const blowBtn = document.getElementById("blowBtn");
+const flame = document.getElementById("flame");
+const envelopeStage = document.getElementById("envelopeStage");
+const openBtn = document.getElementById("openBtn");
+const finishedBtn = document.getElementById("finishedBtn");
+const finalScreen = document.getElementById("finalScreen");
+
+blowBtn.addEventListener("click", function() {
+  if (document.body.classList.contains("dim")) return;
+
+  flame.classList.add("out");
+  blowBtn.disabled = true;
+  blowBtn.textContent = "✨ Make a wish...";
+
+  setTimeout(function() {
+    document.body.classList.add("dim");
+  }, 2000);
+});
+
+openBtn.addEventListener("click", function() {
+  if (
+    envelopeStage.classList.contains("opening") ||
+    envelopeStage.classList.contains("revealed")
+  ) return;
+
+  envelopeStage.classList.remove("closed");
+  envelopeStage.classList.add("opening");
+
+  openBtn.disabled = true;
+  openBtn.style.display = "none";
+
+  setTimeout(function() {
+    envelopeStage.classList.remove("opening");
+    envelopeStage.classList.add("revealed");
+
+    setTimeout(function() {
+      finishedBtn.classList.add("show");
+    }, 800);
+
+  }, 2300);
+});
+
+finishedBtn.addEventListener("click", function() {
+  finalScreen.classList.add("show");
+});
+</script>
+
+</body>
+</html>
